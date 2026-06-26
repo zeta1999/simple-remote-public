@@ -1,14 +1,30 @@
-# simple-remote
+<p align="center">
+  <img src="assets/logo.svg" alt="simple-remote" width="150"/>
+</p>
 
-> **Status: coming soon.**
+<h1 align="center">simple-remote</h1>
 
-A remoting layer for [`limited-shell`](https://github.com/zeta1999/limited-shell-public): run a capability-scoped shell session on a remote host, carried over [`simple-network`](https://github.com/zeta1999/simple-network-public).
+<p align="center">
+  <strong>Run a capability-scoped shell session on a remote host, over a post-quantum secure channel.</strong>
+</p>
 
-Part of [**simple tools**](https://zeta1999.github.io/renoir42/simple-tools.html) — small, composable Rust libraries for building tooling fast from a harness.
+<p align="center">
+  <img src="https://img.shields.io/badge/part%20of-simple%20tools-00d4ff.svg" alt="part of simple tools">
+  <img src="https://img.shields.io/badge/Rust-2021-orange.svg?logo=rust" alt="Rust">
+  <img src="https://img.shields.io/badge/status-coming%20soon-yellow.svg" alt="coming soon">
+  <img src="https://img.shields.io/badge/over-limited--shell%20%2B%20simple--network-blueviolet.svg" alt="over limited-shell + simple-network">
+  <img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg" alt="license">
+</p>
+
+> **⚠ Coming soon.**
+
+> Part of [**simple tools**](https://zeta1999.github.io/renoir42/simple-tools.html) — small, composable Rust libraries for building tooling fast from a harness.
+
+---
 
 ## Idea
 
-Same authority model as `limited-shell`, but the host is somewhere else. An agent acts on a remote machine under explicit resource and policy limits, over a post-quantum secure channel. No ambient SSH trust — just the scope you grant.
+A remoting layer for [`limited-shell`](https://github.com/zeta1999/limited-shell-public): same authority model, but the host is somewhere else. An agent acts on a remote machine under explicit resource and policy limits, carried over [`simple-network`](https://github.com/zeta1999/simple-network-public). No ambient SSH trust — just the scope you grant.
 
 ## Dependencies (planned)
 
