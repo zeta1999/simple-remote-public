@@ -26,6 +26,8 @@
 
 A remoting layer for [`limited-shell`](https://github.com/zeta1999/limited-shell-public): same authority model, but the host is somewhere else. An agent acts on a remote machine under explicit resource and policy limits, carried over [`simple-network`](https://github.com/zeta1999/simple-network-public). No ambient SSH trust — just the scope you grant.
 
+Supports **batch** `exec` (default: capture stdout/stderr) and opt-in **interactive** PTY sessions (`exec interactive …` / `client tui`) so remote TUI apps like `mc` can be driven when the script allows it — with a minimal host hotkey (`Ctrl+]`) so remote keys stay usable.
+
 ## Dependencies (planned)
 
 - [`limited-shell-public`](https://github.com/zeta1999/limited-shell-public) — the scoped execution model
