@@ -28,3 +28,8 @@ consumes `simple-ui-widgets`:
 - IPC still only acks updates; it does not apply them to a live AST.
 - Chart zoom/pan/overlay and a reusable data-binding helper are still missing.
 - `simple-ui` has no sibling path deps (self-contained).
+
+## Platform CI
+
+- [x] Run tests and CI on **linux/arm64** and **linux/amd64** via Docker on Mac
+  (QEMU for amd64).
