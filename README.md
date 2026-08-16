@@ -11,27 +11,39 @@
 <p align="center">
   <img src="https://img.shields.io/badge/part%20of-simple%20tools-00d4ff.svg" alt="part of simple tools">
   <img src="https://img.shields.io/badge/Rust-2021-orange.svg?logo=rust" alt="Rust">
-  <img src="https://img.shields.io/badge/status-coming%20soon-yellow.svg" alt="coming soon">
+  <img src="https://img.shields.io/badge/status-alpha-yellow.svg" alt="alpha">
   <img src="https://img.shields.io/badge/over-limited--shell%20%2B%20simple--network-blueviolet.svg" alt="over limited-shell + simple-network">
   <img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg" alt="license">
 </p>
 
-> **⚠ Coming soon.**
+> **⚠ Alpha.** Pairing authenticates the peer. Direct `client exec` / `client tui` are still an authenticated remote shell — limited-shell policy applies only to `run-script`.
 
-> Part of [**simple tools**](https://zeta1999.github.io/renoir42/simple-tools.html) — small, composable Rust libraries for building tooling fast from a harness.
+> Part of [**simple tools**](https://zeta1999.github.io/renoir42/simple-tools.html).
 
----
+## Execution modes
 
-## Idea
+| Mode | How | Behavior |
+|------|-----|----------|
+| **Batch** (default) | `client exec` or `exec ls` in a script | Capture stdout/stderr; no TTY |
+| **Interactive** | `client tui` or `exec interactive mc` in a script | PTY + local TUI key passthrough |
 
-A remoting layer for [`limited-shell`](https://github.com/zeta1999/limited-shell-public): same authority model, but the host is somewhere else. An agent acts on a remote machine under explicit resource and policy limits, carried over [`simple-network`](https://github.com/zeta1999/simple-network-public). No ambient SSH trust — just the scope you grant.
+Interactive is **opt-in**. Host chrome is minimal: only `Ctrl+]` opens the control overlay (`Esc`/`r` return to passthrough; `d`/`q` disconnect). Vault password comes from `--password` or `SIMPLE_REMOTE_PASSWORD` (no default).
 
-Supports **batch** `exec` (default: capture stdout/stderr) and opt-in **interactive** PTY sessions (`exec interactive …` / `client tui`) so remote TUI apps like `mc` can be driven when the script allows it — with a minimal host hotkey (`Ctrl+]`) so remote keys stay usable.
+## Quick commands
 
-## Dependencies (planned)
+```bash
+export SIMPLE_REMOTE_PASSWORD=...
+simple-remote identity-gen
+simple-remote pair --peer SERVER --addr 127.0.0.1:9090 --code <oob> --initiator
+simple-remote server --peer CLIENT --listen 127.0.0.1:9090
+simple-remote client exec --peer SERVER --command ls -- -la
+simple-remote client tui --peer SERVER --command mc
+simple-remote client run-script --peer SERVER --script ./test_env/example_interactive.ls
+```
 
-- [`limited-shell-public`](https://github.com/zeta1999/limited-shell-public) — the scoped execution model
-- [`simple-network-public`](https://github.com/zeta1999/simple-network-public) — transport + PQC secure channel
+## Dependencies
+
+Private tree: `https://github.com/zeta1999/limited-shell-public`, `https://github.com/zeta1999/simple-network-public`, `https://github.com/zeta1999/simple-secrets-public`, `https://github.com/zeta1999/rust-secure-memory-public`.
 
 ## License
 

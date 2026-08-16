@@ -1,0 +1,17 @@
+/target/
+**/*.rlib
+**/*.d
+**/CACHEDIR.TAG
+
+# Local vaults / pairing material (do not commit)
+*.bin
+vault.bin
+**/vault.bin
+pairing-code.txt
+pairing-bundle.txt
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
